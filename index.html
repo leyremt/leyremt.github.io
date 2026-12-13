@@ -1,302 +1,476 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leyre — Product &amp; Operations Specialist</title>
-  <meta name="description" content="Leyre — Product & Operations Specialist. Portfolio of LLM automation, data pipelines and AI agents." />
-  <script data-goatcounter="https://leyremt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <style>
-    :root {
-      --bg: #f4f3ef;
-      --text: #17160f;
-      --muted: #625f56;
-      --faint: #918d82;
-      --line: #d9d6cd;
-      --panel: #edece7;
-      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--sans);
-      font-weight: 300; line-height: 1.7; letter-spacing: 0.01em;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Leyre Morales — Product Manager / Product Owner. AI agents, data products and automation, with case studies and numbers.">
+<script data-goatcounter="https://leyremt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<title>Leyre Morales — Product Manager / Product Owner</title>
+<style>
+  :root{
+    --bg:#f4f3ef; --grid:#e6e4dc; --text:#17160f; --muted:#625f56; --line:#d9d6cd;
+    --panel:#fbfaf7; --accent:#7a5490; --accent-soft:#ece3f2; --note:#e9dcf1; --note-line:#c3a9d4; --folder:#8a66a3;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{font-family:var(--sans);color:var(--text);background:var(--bg);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:28px 28px}
+  a{color:var(--accent)}
 
-    header.nav {
-      position: sticky; top: 0; z-index: 30;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: flex-end; height: 76px; }
-    .brand { font-size: 1.15rem; font-weight: 400; letter-spacing: 0.02em; }
-    .nav-links { display: flex; gap: 30px; margin-top: 10px; }
-    .nav-links a { font-size: .8rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-toggle { display: none; }
+  /* menu bar */
+  .menubar{position:fixed;inset:0 0 auto 0;height:30px;display:flex;align-items:center;gap:22px;padding:0 16px;
+    background:rgba(251,250,247,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px;z-index:9000}
+  .menubar b{font-weight:650}
+  .menubar a{color:var(--text);text-decoration:none}
+  .menubar a:hover{color:var(--accent)}
+  .menubar .right{margin-left:auto;display:flex;gap:16px;color:var(--muted);font-family:var(--mono);font-size:12px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3aa86b;margin-right:6px;vertical-align:1px}
 
-    /* hero */
-    .hero { padding: 96px 0 84px; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
-    .kicker { font-size: .8rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--faint); font-weight: 400; margin-bottom: 28px; }
-    .hero h1 { font-weight: 300; font-size: clamp(2.6rem, 6.5vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 30px; }
-    .hero .lead { font-size: clamp(1.08rem, 1.7vw, 1.3rem); font-weight: 300; line-height: 1.6; color: var(--muted); max-width: 46ch; margin-bottom: 18px; }
-    .hero .lead:last-child { margin-bottom: 0; }
-    .hero-photo img {
-      width: 100%; border-radius: 4px; border: 1px solid var(--line); display: block;
-    }
-    @media (min-width: 840px) {
-      .hero-grid { grid-template-columns: 1.5fr 0.9fr; gap: 64px; }
-      .hero-photo { max-width: 340px; justify-self: end; }
-    }
+  /* hero */
+  .hero{position:absolute;left:38%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;user-select:none}
+  .hero small{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,124px);line-height:.95;margin:.15em 0 .1em;letter-spacing:-.02em}
+  .hero h1 em{color:var(--accent)}
+  .hero p{margin:0;color:var(--muted);font-size:16px}
 
-    .section { padding: 88px 0; border-bottom: 1px solid var(--line); }
-    .label { font-size: .78rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--faint); font-weight: 400; margin-bottom: 44px; }
+  /* desktop icons */
+  .icon{position:absolute;width:104px;text-align:center;cursor:pointer;border:0;background:none;padding:6px;border-radius:8px;
+    font:inherit;color:var(--text)}
+  a.icon{text-decoration:none}
+  .icon:hover,.icon:focus-visible{background:rgba(122,84,144,.09);outline:none}
+  .icon:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+  .icon svg{width:58px;height:48px;display:block;margin:0 auto 6px}
+  .icon span{font-size:12px;line-height:1.25;display:block}
+  .icon .zero{position:absolute;top:2px;right:14px;font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;background:var(--accent);border-radius:999px;padding:1px 7px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .body .zero-line{display:inline-block;margin:8px 0 2px;font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:4px 9px}
+  .body .zero-line.next{background:none;border:1px dashed var(--accent);margin-left:0}
+  .group{position:absolute;width:14%;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+  .icon .tag{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px}
 
-    /* work */
-    .work-item { padding: 52px 0; border-top: 1px solid var(--line); }
-    .work-item:first-of-type { border-top: none; padding-top: 0; }
-    .work-num { font-size: .8rem; letter-spacing: 0.18em; color: var(--faint); font-weight: 400; }
-    .work-title { font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.04; letter-spacing: -0.02em; margin: 10px 0 16px; }
-    .work-desc { font-size: 1.1rem; font-weight: 300; color: var(--muted); max-width: 60ch; margin-bottom: 22px; }
-    .work-tags { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 26px; }
-    .work-tags span { font-size: .8rem; letter-spacing: 0.06em; color: var(--faint); }
-    .work-links { display: flex; gap: 30px; flex-wrap: wrap; }
-    .work-links a { font-size: .95rem; font-weight: 400; border-bottom: 1px solid var(--text); padding-bottom: 3px; transition: opacity .2s; }
-    .work-links a:hover { opacity: .55; }
+  /* sticky note */
+  .note{position:absolute;left:28px;top:62px;width:262px;background:var(--note);padding:16px 18px 14px;
+    box-shadow:0 8px 18px rgba(70,40,90,.14);transform:rotate(-1.5deg);font-size:13px;line-height:1.5;z-index:5}
+  .note h4{margin:0 0 6px;font-size:13px}
+  .note ul{margin:0;padding:0;list-style:none}
+  .note .contact li{margin:3px 0}
+  .note a{color:#3e2a4c;text-decoration:none;border-bottom:1px solid var(--note-line)}
+  .note a:hover{color:var(--accent)}
+    .note .now{margin-top:10px;padding-top:8px;border-top:1px dashed var(--note-line);font-size:12px}
 
-    /* about */
-    .about-lead { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 300; line-height: 1.5; max-width: 46ch; letter-spacing: -0.01em; }
-    .about-lead strong { font-weight: 500; }
+  /* windows */
+  .win{position:absolute;width:min(560px,92vw);max-height:76vh;display:flex;flex-direction:column;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px rgba(23,22,15,.18);overflow:hidden}
+  .win[hidden]{display:none}
+  .titlebar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:grab;
+    background:#f1efe9;user-select:none;font-size:12.5px}
+  .titlebar:active{cursor:grabbing}
+  .lights{display:flex;gap:6px}
+  .lights button{width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer}
+  .lights .c{background:#e5675e}.lights .m{background:#e8b64c}.lights .z{background:#5bbf5e}
+  .titlebar .t{flex:1;text-align:center;color:var(--muted);font-family:var(--mono);margin-right:42px}
+  .body{padding:20px 22px 22px;overflow:auto;font-size:14.5px;line-height:1.55}
+  .body h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 4px;line-height:1.1}
+  .body .kicker{font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .body h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:18px 0 4px}
+  .body p{margin:.3em 0}
+  .about-head{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+  .about-head img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+  .kpi{background:var(--accent-soft);border-radius:8px;padding:10px 10px 8px}
+  .kpi b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.1}
+  .kpi span{font-size:11.5px;color:#5a456a}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips span{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fff}
+  .cta{display:inline-block;margin-top:16px;margin-right:12px;padding:8px 14px;border-radius:7px;background:var(--accent);
+    color:#fff;text-decoration:none;font-size:13px}
+  .cta.ghost{background:none;color:var(--text);border:1px solid var(--line)}
 
-    /* experience */
-    .xp { display: grid; grid-template-columns: 200px 1fr; gap: 8px 40px; padding: 26px 0; border-top: 1px solid var(--line); }
-    .xp:first-of-type { border-top: none; }
-    .xp .when { font-size: .9rem; color: var(--faint); font-weight: 400; }
-    .xp h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; }
-    .xp .co { color: var(--muted); font-size: 1rem; margin-top: 2px; }
-    .xp-bullets { list-style: none; margin-top: 14px; }
-    .xp-bullets li { position: relative; padding-left: 18px; color: var(--muted); font-weight: 300; font-size: 1rem; line-height: 1.6; margin-bottom: 8px; }
-    .xp-bullets li::before { content: "·"; position: absolute; left: 2px; color: var(--faint); }
-    .xp-bullets strong { color: var(--text); font-weight: 500; }
-    .xp-role { font-size: .92rem; font-weight: 500; color: var(--text); margin-top: 16px; margin-bottom: 2px; }
-    .xp-role + .xp-bullets { margin-top: 2px; }
+  /* resume window */
+  .win.cv{width:min(680px,94vw)}
+  .xp{position:relative;padding:14px 0 12px 18px;border-left:2px solid var(--accent-soft);margin-left:4px}
+  .xp::before{content:"";position:absolute;left:-6px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .xp .when{font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+  .xp h4{margin:2px 0 0;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.2}
+  .xp .co{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .xp ul{margin:6px 0 0;padding-left:18px}
+  .xp li{margin:4px 0;font-size:14px}
+  .cv-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+  .cv-cols p{font-size:14px}
+  .dim{color:var(--muted)}
+  @media (max-width:760px){.cv-cols{grid-template-columns:1fr}}
 
-    /* cols (skills/langs/education) */
-    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 48px; }
-    .cols h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--faint); font-weight: 400; margin-bottom: 18px; }
-    .cols ul { list-style: none; }
-    .cols li { font-size: 1.05rem; font-weight: 300; color: var(--text); padding: 7px 0; border-bottom: 1px solid var(--line); }
-    .cols li span { color: var(--faint); }
+  .term .body{background:#1b1720;color:#e4dcea;font-family:var(--mono);font-size:13px}
+  .term .p{color:#cfa8ea}
+  .trash li{margin:10px 0}
+  .trash li b{display:block}
+  .trash li span{color:var(--muted);font-size:13.5px}
 
-    /* contact */
-    .contact h2 { font-weight: 300; font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 34px; }
-    .contact-links { display: flex; gap: 34px; flex-wrap: wrap; }
-    .contact-links a { font-size: 1.05rem; border-bottom: 1px solid var(--text); padding-bottom: 3px; }
-    .contact-links a:hover { opacity: .55; }
+  /* dock */
+  .dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;z-index:8000;
+    background:rgba(251,250,247,.8);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .dock a,.dock button{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;border:0;cursor:pointer;
+    font:600 12px var(--sans);color:#fff;text-decoration:none;transition:transform .15s}
+  .dock a:hover,.dock button:hover{transform:translateY(-6px) scale(1.08)}
+  .dock .sep{width:1px;background:var(--line);margin:4px 2px}
 
-    footer { padding: 44px 0; }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--faint); font-size: .85rem; }
-
-    @media (max-width: 640px) { .xp { grid-template-columns: 1fr; gap: 2px; } }
-  </style>
+  /* mobile: a desktop metaphor on a phone is a usability trap -> plain list */
+  .mobile{display:none}
+  @media (max-width:760px){
+    html,body{overflow:auto}
+    .desk,.dock,.note,.win,.hero{display:none!important}
+    .menubar .right,.menubar a[href="classic.html"]{display:none}
+    .mobile{display:block;padding:56px 20px 40px}
+    .mobile h1{font-family:var(--serif);font-weight:400;font-size:44px;margin:0 0 6px}
+    .mobile .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+      margin:12px 0;color:var(--text);text-decoration:none}
+    .mobile .card b{font-family:var(--serif);font-size:20px;font-weight:500;display:block}
+    .mobile .card span{font-size:13px;color:var(--muted)}
+  }
+</style>
 </head>
 <body>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <nav class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<header class="menubar">
+  <b>Leyre Morales</b>
+  <a href="#" data-open="about">About</a>
+  <a href="#" data-open="cv">Experience</a>
+  <a href="#" data-open="contact">Contact</a>
+  <a href="classic.html">Classic view</a>
+  <div class="right"><span><span class="dot"></span>Open to PM / PO roles</span><span id="clock">Munich (Germany)</span></div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="kicker">Product Owner | Product Operations | Scrum</p>
-        <h1>Hi, I'm Leyre!</h1>
-        <p class="lead">
-          Product Owner with a degree in Business Administration and 9 years of international experience in automotive
-          and e-commerce. End-to-end project coordination, from requirements gathering and functional analysis through
-          to go-live. Seeking new challenges in both Spain and Munich. Fluent in English, Spanish and German.
-        </p>
-        <p class="lead">
-          <strong>Location:</strong> Munich · open to Zaragoza / remote.
-        </p>
+<div class="desk">
+  <div class="hero">
+    <small>product manager / product owner · ai automation</small>
+    <h1>Leyre's<br><em>desktop</em></h1>
+    <p>Open a folder. Each one is a problem I solved, with the numbers.</p>
+  </div>
+
+  <aside class="note" aria-label="Contact">
+    <h4>Contact</h4>
+    <ul class="contact">
+      <li><a href="mailto:leyremorales@gmail.com">leyremorales@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/leyremoralesproduct/">linkedin.com/in/leyremoralesproduct</a></li>
+      <li><a href="https://github.com/leyremt">github.com/leyremt</a></li>
+    </ul>
+    <div class="now">Munich (Germany) · Zaragoza (Spain) · Remote<br>ES · DE C1 · EN C1</div>
+  </aside>
+
+  <div class="group" style="left:61%;top:13%">Work · BMW Group</div>
+  <div class="group" style="left:77%;top:13%">Side projects</div>
+  <!-- icons: positions in % so the layout survives different screen sizes -->
+  <button class="icon" style="left:62%;top:20%" data-open="cab"><span class="zero">0→1</span>
+    <svg viewBox="0 0 58 48"><use href="#folder"/></svg><span>01 · CAB Briefing Automation</span><span class="tag">BMW · AI agent</span></button>
+  <button class="icon" style="left:62%;top:42%" data-open="sre"><span class="zero">1→n</span>
+    <svg viewBox="0 0 58 48"><use href="#folder"/></svg><span>02 · SRE Operations Analytics</span><span class="tag">BMW · data product</span></button>
+  <button class="icon" style="left:78%;top:20%" data-open="corp"><span class="zero">0→1</span>
+    <svg viewBox="0 0 58 48"><use href="#folder-alt"/></svg><span>03 · Corporate Actions Scanner</span><span class="tag">personal · live</span></button>
+  <button class="icon" style="left:78%;top:42%" data-open="solo"><span class="zero">0→1</span>
+    <svg viewBox="0 0 58 48"><use href="#folder-alt"/></svg><span>04 · Solo Inversiones</span><span class="tag">personal · LLM</span></button>
+
+    <button class="icon" style="left:11%;top:41%" data-open="cv">
+    <svg viewBox="0 0 58 48"><use href="#doc"/></svg><span>experience.md</span></button>
+  <button class="icon" style="left:3%;top:58%" data-open="about">
+    <svg viewBox="0 0 58 48"><use href="#doc"/></svg><span>about-me.txt</span></button>
+  <button class="icon" style="left:3%;top:74%" data-open="term">
+    <svg viewBox="0 0 58 48"><use href="#term"/></svg><span>Terminal</span></button>
+  <a class="icon" style="left:3%;top:41%" href="mailto:leyremorales@gmail.com?subject=Letter%20of%20reference%20request">
+    <svg viewBox="0 0 58 48"><use href="#letter"/></svg><span>Letter of reference</span><span class="tag">upon request</span></a>
+  <button class="icon" style="left:90%;top:76%" data-open="trash">
+    <svg viewBox="0 0 58 48"><use href="#trash"/></svg><span>Not built</span><span class="tag">on purpose</span></button>
+
+  <!-- windows -->
+  <section class="win" id="w-cab" hidden data-title="~/case-studies/01-cab-briefing">
+    <div class="body">
+      <div class="kicker">Professional · BMW Group · Product Owner</div>
+      <h2>CAB Briefing Automation</h2>
+      <div class="zero-line">0→1 · manual Excel process → Copilot MVP → n8n agent in production</div>
+      <div class="zero-line next">next: 1→n · reuse the agent for other CABs and domains</div>
+      <p>An agent that turns ServiceNow change records into the weekly Change Advisory Board agenda, with one human review before it goes out.</p>
+      <div class="kpis">
+        <div class="kpi"><b>4h → 20 min</b><span>weekly preparation</span></div>
+        <div class="kpi"><b>95%</b><span>correct results</span></div>
+        <div class="kpi"><b>~30</b><span>changes per week</span></div>
       </div>
-      <div class="hero-photo">
-        <img src="photo.webp" alt="Leyre" />
-      </div>
+      <h3>Problem</h3>
+      <p>Rules lived in one person's head. Every change had an Excel attachment to open, read and copy by hand.</p>
+      <h3>Key decision</h3>
+      <p>Rebuilt the MVP from GitHub Copilot into n8n on the infrastructure team's MCP servers. That removed the ServiceNow permission problem instead of fighting it.</p>
+      <div class="chips"><span>n8n</span><span>MCP</span><span>ServiceNow</span><span>GitHub Copilot</span><span>Human-in-the-loop</span></div>
+      <a class="cta" href="cab-automation.html">Read the full case →</a>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <p class="label">Selected work</p>
-
-      <div class="work-item">
-        <div class="work-num">01</div>
-        <h2 class="work-title">CAB Briefing Automation</h2>
-        <p class="work-desc">Agentic automation for the Global Change Advisory Board briefing, created with GitHub Copilot. Removes up to 4h/week of manual work with a human approver in the loop.</p>
-        <div class="work-tags"><span>GitHub Copilot</span><span>n8n</span><span>ServiceNow</span><span>Agentic AI</span><span>Professional project</span></div>
-        <div class="work-links"><a href="cab-automation.html">Read case study</a></div>
+  <section class="win" id="w-sre" hidden data-title="~/case-studies/02-sre-analytics">
+    <div class="body">
+      <div class="kicker">Professional · BMW Group · Technical PO</div>
+      <h2>SRE Operations Analytics</h2>
+      <div class="zero-line">1→n · from 1 analyst's monthly report to 40+ self-service users across 3 roles</div>
+      <p>After the move to ServiceNow, the department could no longer see business impact. I designed the metrics and the analytics layer that brought it back.</p>
+      <div class="kpis">
+        <div class="kpi"><b>2 days → ~0</b><span>monthly report effort</span></div>
+        <div class="kpi"><b>40+</b><span>self-service users, 3 roles</span></div>
+        <div class="kpi"><b>~$500</b><span>per month, half of real-time</span></div>
       </div>
-
-      <div class="work-item">
-        <div class="work-num">02</div>
-        <h2 class="work-title">SRE Operations Analytics</h2>
-        <p class="work-desc">A daily-refreshed analytics layer that made SRE business impact visible again after a ServiceNow migration. Self-service for 40+ users across three roles.</p>
-        <div class="work-tags"><span>AWS Athena</span><span>QuickSight</span><span>SQL</span><span>Metric design</span><span>Professional project</span></div>
-        <div class="work-links"><a href="sre-analytics.html">Read case study</a></div>
-      </div>
-
-      <div class="work-item">
-        <div class="work-num">03</div>
-        <h2 class="work-title">Corporate Actions Scanner</h2>
-        <p class="work-desc">A serverless tool that scans SEC and German regulators daily for special-situation deals, calculates the arbitrage spread, and publishes a free dashboard, with an LLM agent for deep-dive memos.</p>
-        <div class="work-tags"><span>Python</span><span>LangGraph</span><span>LLM agent</span><span>Personal project</span></div>
-        <div class="work-links"><a href="corp-actions-scanner.html">Read case study</a><a href="https://leyremt.github.io/corp-actions-scanner/" target="_blank" rel="noopener">Live tool ↗</a></div>
-      </div>
-
-      <div class="work-item">
-        <div class="work-num">04</div>
-        <h2 class="work-title">Solo Inversiones</h2>
-        <p class="work-desc">A personal LLM bot that reads an investing group chat, extracts every company mentioned, prices it, and publishes a self-deploying watchlist for a few cents a month.</p>
-        <div class="work-tags"><span>Python</span><span>Serverless</span><span>Personal project</span></div>
-        <div class="work-links"><a href="solo-inversiones.html">Read case study</a><a href="https://leyremt.github.io/solo-inversiones/" target="_blank" rel="noopener">Live tool ↗</a></div>
-      </div>
+      <h3>Key decisions</h3>
+      <p>Daily batch instead of Kafka streaming: the decisions it feeds are daily. Median MTTR instead of mean, because one outlier ran 5,628 minutes. A new metric, affected units per minute, to compare severity across services.</p>
+      <div class="chips"><span>SQL</span><span>AWS Athena</span><span>QuickSight</span><span>Metric design</span><span>Pareto</span></div>
+      <a class="cta" href="sre-analytics.html">Read the full case →</a>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <p class="label">Experience</p>
+  <section class="win" id="w-corp" hidden data-title="~/side-projects/corp-actions-scanner">
+    <div class="body">
+      <div class="kicker">Personal project · live</div>
+      <h2>Corporate Actions Scanner</h2>
+      <div class="zero-line">0→1 · from idea to a live tool, built and run solo</div>
+      <p>Scans SEC and German regulators every weekday, computes the arbitrage spread and publishes a dashboard. An agent writes deep-dive memos only on request.</p>
+      <div class="kpis">
+        <div class="kpi"><b>€0</b><span>running cost</span></div>
+        <div class="kpi"><b>~$0.30</b><span>per agent memo</span></div>
+        <div class="kpi"><b>2</b><span>markets, one table</span></div>
+      </div>
+      <h3>Key decision</h3>
+      <p>Regex first, LLM only as fallback. Paying for a model on every filing would be waste.</p>
+      <div class="chips"><span>Python</span><span>LangGraph</span><span>Claude API</span><span>GitHub Actions</span></div>
+      <a class="cta" href="corp-actions-scanner.html">Read the case →</a>
+      <a class="cta ghost" href="https://leyremt.github.io/corp-actions-scanner/">Live tool ↗</a>
+    </div>
+  </section>
+
+  <section class="win" id="w-solo" hidden data-title="~/side-projects/solo-inversiones">
+    <div class="body">
+      <div class="kicker">Personal project · live</div>
+      <h2>Solo Inversiones</h2>
+      <div class="zero-line">0→1 · from a lost chat thread to a self-updating watchlist with real users</div>
+      <p>Reads our investing group chat, extracts every company mentioned with the reason, prices it and keeps a watchlist that updates itself.</p>
+      <div class="kpis">
+        <div class="kpi"><b>91</b><span>companies tracked</span></div>
+        <div class="kpi"><b>cents</b><span>per month, all in</span></div>
+        <div class="kpi"><b>0</b><span>names leave the chat</span></div>
+      </div>
+      <h3>Hard part</h3>
+      <p>"Timofónica" is Telefónica. The model has to read the joke without inventing companies nobody mentioned.</p>
+      <div class="chips"><span>LLM extraction</span><span>Python</span><span>Serverless</span><span>Privacy by design</span></div>
+      <a class="cta" href="solo-inversiones.html">Read the case →</a>
+      <a class="cta ghost" href="https://leyremt.github.io/solo-inversiones/">Live tool ↗</a>
+    </div>
+  </section>
+
+  <section class="win" id="w-about" hidden data-title="about-me.txt">
+    <div class="body">
+      <div class="about-head"><img src="photo-leyre.webp" alt="Leyre Morales"><div><h2>Hi, I'm Leyre.</h2><div class="kicker">Product Manager / Product Owner</div><div style="font-size:13px;color:var(--muted)">Munich (Germany) · Zaragoza (Spain) · Remote</div></div></div>
+      <p>Product Manager / Product Owner with 9 years of international experience in automotive and e-commerce. At BMW Group I build AI agents and data products for IT operations. Before that, I owned 5 Magento storefronts at Slash.Digital.</p>
+      <p>I like turning undocumented, manual processes into rules a team can trust, and saying early when something is going wrong.</p>
+      <h3>Certifications</h3>
+      <p>PSM I · PSPO I · Google Analytics 4</p>
+      <h3>Languages</h3>
+      <p>Spanish (native) · German C1 · English C1</p>
+    </div>
+  </section>
+
+  <section class="win cv" id="w-cv" hidden data-title="~/resume/experience.md">
+    <div class="body">
+      <div class="kicker">Resume</div>
+      <h2>Experience</h2>
+
       <div class="xp">
         <div class="when">Feb 2024 — Present</div>
-        <div>
-          <h3>Product Owner &amp; Agile Specialist, IT-Operations</h3>
-          <div class="co">BMW Group · Munich</div>
-          <ul class="xp-bullets">
-            <li>Designed and shipped an <strong>AI agent</strong> that prepares the weekly Change Advisory Board agenda from ServiceNow change records, with a human review before distribution (GitHub Copilot MVP, n8n, MCP, ServiceNow). Gathered the undocumented classification rules from plants, application and infrastructure teams. Cut preparation time from approx. 4h to 20 min per week, with 95% correct results on approx. 30 changes per week.</li>
-            <li>Designed and launched a self-service analytics dashboard on IT production status, including the definition of KPIs and SLIs such as business impact per plant and application, MTTR and MTBF (SQL, AWS Athena, QuickSight). Used by 40+ SRE engineers, operations experts and product owners, and by management in the monthly review. Replaced a manual Excel report that took 2 working days per month.</li>
-            <li>Coordinated vendors and international teams on infrastructure projects, including drills at 6 European plants.</li>
-            <li>Facilitated Kanban between plants and application teams within the SRE function, with workshops and Scrum ceremonies.</li>
-          </ul>
-        </div>
+        <h4>Product Owner &amp; Agile Specialist, IT-Operations</h4>
+        <div class="co">BMW Group · Munich (Germany)</div>
+        <ul>
+          <li>Designed and shipped an <b>AI agent</b> that prepares the weekly Change Advisory Board agenda from ServiceNow change records, with a human review before distribution (GitHub Copilot MVP, n8n, MCP). Gathered the undocumented classification rules from plants, application and infrastructure teams. Cut preparation from approx. 4h to 20 min per week, with 95% correct results on approx. 30 changes per week.</li>
+          <li>Designed and launched a self-service analytics dashboard on IT production status, including KPIs and SLIs such as business impact per plant and application, MTTR and MTBF (SQL, AWS Athena, QuickSight). Used by 40+ SRE engineers, operations experts and product owners, and by management in the monthly review. Replaced a manual Excel report that took 2 working days per month.</li>
+          <li>Coordinated vendors and international teams on infrastructure projects, including drills at 6 European plants.</li>
+          <li>Facilitated Kanban between plants and application teams within the SRE function, with workshops and Scrum ceremonies.</li>
+        </ul>
       </div>
       <div class="xp">
         <div class="when">Sep 2022 — Nov 2023</div>
-        <div>
-          <h3>Product Owner, E-Commerce</h3>
-          <div class="co">Slash.Digital GmbH · Munich</div>
-          <ul class="xp-bullets">
-            <li>Product Owner responsible for user experience and usability across 5 Magento storefronts (including tablet and mobile). Rolled out a new shopping cart designed to reduce clicks (1 to 2 clicks on average) together with payment tools, introduced email marketing tools (CleverReach), and improved the internal search engine.</li>
-            <li>Coordinated international, cross-functional Scrum teams (5 developers, 2 designers, 1 SEO).</li>
-            <li>Collected customer needs and prioritized the backlog, with predictable delivery dates and defined execution phases.</li>
-          </ul>
-        </div>
+        <h4>Product Owner, E-Commerce</h4>
+        <div class="co">Slash.Digital GmbH · Munich (Germany)</div>
+        <ul>
+          <li>Owned user experience and usability across 5 Magento storefronts (including tablet and mobile). Rolled out a new shopping cart that cut clicks (1 to 2 on average) together with payment tools, introduced email marketing tools (CleverReach) and improved the internal search.</li>
+          <li>Coordinated international, cross-functional Scrum teams (5 developers, 2 designers, 1 SEO).</li>
+          <li>Collected customer needs and prioritized the backlog, with predictable delivery dates and defined execution phases.</li>
+        </ul>
       </div>
       <div class="xp">
         <div class="when">Oct 2021 — Aug 2022</div>
-        <div>
-          <h3>Consultant, Customer Insights</h3>
-          <div class="co">Slash.Digital GmbH · Munich</div>
-          <ul class="xp-bullets">
-            <li>Statistical analysis of the target audience to shape marketing strategies.</li>
-            <li>Preparation of email marketing campaigns and follow-up analysis of user behavior (website, CRM).</li>
-          </ul>
-        </div>
+        <h4>Consultant, Customer Insights</h4>
+        <div class="co">Slash.Digital GmbH · Munich (Germany)</div>
+        <ul>
+          <li>Statistical analysis of the target audience to shape marketing strategies.</li>
+          <li>Email marketing campaigns and follow-up analysis of user behavior (website, CRM).</li>
+        </ul>
       </div>
       <div class="xp">
         <div class="when">Jan 2019 — Sep 2021</div>
-        <div>
-          <h3>Technical Account Manager</h3>
-          <div class="co">Leinhäuser Language Services · Unterhaching</div>
-          <ul class="xp-bullets">
-            <li>Implementation of automated translation software, including workflows and provider assignments.</li>
-          </ul>
-        </div>
+        <h4>Technical Account Manager</h4>
+        <div class="co">Leinhäuser Language Services · Unterhaching (Germany)</div>
+        <ul><li>Implementation of automated translation software, including workflows and provider assignments.</li></ul>
       </div>
       <div class="xp">
         <div class="when">Aug 2017 — Nov 2018</div>
+        <h4>Support Engineer</h4>
+        <div class="co">Swarovski KG · Tirol (Austria)</div>
+      </div>
+
+      <div class="cv-cols">
         <div>
-          <h3>Support Engineer &amp; Product Owner, Website</h3>
-          <div class="co">Swarovski KG · Tirol</div>
+          <h3>Education</h3>
+          <p>MA Applied AI &amp; Process Optimization <span class="dim">· UTAMED, ongoing</span></p>
+          <p>BSc Business Administration <span class="dim">· UOC, 2024</span></p>
+          <h3>Certifications</h3>
+          <p>Professional Scrum Master I <span class="dim">· Scrum.org</span></p>
+          <p>Professional Scrum Product Owner I <span class="dim">· Scrum.org</span></p>
+          <p>Google Analytics 4 <span class="dim">· 121WATT</span></p>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <div class="chips"><span>GitHub Copilot</span><span>n8n</span><span>MCP</span><span>ServiceNow</span><span>SQL</span><span>AWS Athena</span><span>QuickSight</span><span>Jira / Confluence</span><span>Scrum / Kanban</span><span>M365</span></div>
+          <h3>Languages</h3>
+          <p>Spanish <span class="dim">· Native</span></p>
+          <p>German <span class="dim">· C1</span></p>
+          <p>English <span class="dim">· C1</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section class="section">
-    <div class="wrap">
-      <p class="label">Education &amp; certifications</p>
-      <div class="cols">
-        <div>
-          <h4>Education</h4>
-          <ul>
-            <li>MA Applied AI &amp; Process Optimization <span>· UTAMED, ongoing</span></li>
-            <li>BSc Business Administration <span>· UOC, 2024</span></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Certifications</h4>
-          <ul>
-            <li>Professional Scrum Master I <span>· Scrum.org</span></li>
-            <li>Professional Scrum Product Owner I <span>· Scrum.org</span></li>
-            <li>Google Analytics 4 <span>· 121WATT</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS / LANGUAGES -->
-  <section class="section">
-    <div class="wrap">
-      <p class="label">Skills &amp; languages</p>
-      <div class="cols">
-        <div>
-          <h4>Hard skills</h4>
-          <ul><li>GitHub Copilot</li><li>SQL</li><li>Jira / Confluence</li><li>Scrum / Agile</li><li>AWS (Athena, QuickSight)</li><li>M365 (Excel, PowerPoint)</li><li>n8n</li><li>ServiceNow</li></ul>
-        </div>
-        <div>
-          <h4>Languages</h4>
-          <ul><li>Spanish <span>· Native</span></li><li>German <span>· C1</span></li><li>English <span>· C1</span></li><li>Russian <span>· B1</span></li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="wrap">
-      <p class="label">Contact</p>
+  <section class="win" id="w-contact" hidden data-title="contact">
+    <div class="body">
       <h2>Let's talk.</h2>
-      <div class="contact-links">
-        <a href="mailto:leyremorales@gmail.com">leyremorales@gmail.com</a>
-        <a href="https://www.linkedin.com/in/leyremt" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/leyremt" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <p><a href="mailto:leyremorales@gmail.com">leyremorales@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/leyremoralesproduct/">LinkedIn</a> · <a href="https://github.com/leyremt">GitHub</a></p>
+      <p style="color:var(--muted)">Munich (Germany) · Zaragoza (Spain) · Remote</p>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap">
-      <span>© <span id="y"></span> Leyre</span>
-      <span>Munich &amp; Zaragoza</span>
+  <section class="win term" id="w-term" hidden data-title="leyre — zsh">
+    <div class="body">
+      <div><span class="p">$</span> whoami</div>
+      <div>product manager / product owner · ai automation · it operations</div><br>
+      <div><span class="p">$</span> cat stack.txt</div>
+      <div>n8n  MCP  ServiceNow  SQL  AWS Athena  QuickSight  Python  Jira/Confluence</div><br>
+      <div><span class="p">$</span> cat how-i-work.txt</div>
+      <div>1. find what actually annoys people</div>
+      <div>2. write the rules down before writing code</div>
+      <div>3. ship the smallest thing that fixes it</div>
+      <div>4. measure it, then say honestly where it is rough</div><br>
+      <div><span class="p">$</span> <span id="cursor">▋</span></div>
     </div>
-  </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  </section>
+
+  <section class="win trash" id="w-trash" hidden data-title="~/.trash — not built, on purpose">
+    <div class="body">
+      <div class="kicker">Product decisions</div>
+      <h2>Things I chose not to build</h2>
+      <ul>
+        <li><b>Real-time Kafka pipeline</b><span>The SRE decisions run daily. Streaming would have doubled the cost for information nobody needed faster.</span></li>
+        <li><b>One report per stakeholder</b><span>One filterable tool with role-based access, instead of a separate report for every need.</span></li>
+        <li><b>An LLM call on every filing</b><span>Regex handles most SEC filings. The model is the fallback, not the default.</span></li>
+        <li><b>A fully autonomous CAB agent</b><span>Production writes in ServiceNow keep a human go/no-go. Speed was not worth that risk.</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<nav class="dock" aria-label="Dock">
+  <button style="background:#7a5490" data-open="cab" title="Case studies" aria-label="Case studies"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.6l2 2.2h8.4A2.5 2.5 0 0 1 22 8.7v9.8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5z"/></svg></button>
+  <button style="background:#a487b8" data-open="about" title="About me" aria-label="About me"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg></button>
+  <button style="background:#1b1720" data-open="term" title="Terminal" aria-label="Terminal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#cfa8ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12.5 17.5h6.5"/></svg></button>
+  <button style="background:#9573ad" data-open="cv" title="Experience" aria-label="Experience"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5M9 12h6.5M9 15.5h6.5M9 19h4" stroke-linecap="round"/></svg></button>
+  <div class="sep"></div>
+  <a style="background:#5e3f73" href="https://www.linkedin.com/in/leyremoralesproduct/" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" fill="#fff" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <a style="background:#3a2d44" href="https://github.com/leyremt" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  <a style="background:#b0789f" href="mailto:leyremorales@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></a>
+</nav>
+
+<!-- phone version -->
+<main class="mobile">
+  <small style="font-family:var(--mono);color:var(--muted)">product manager / product owner · ai automation</small>
+  <img src="photo-leyre.webp" alt="Leyre Morales" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:10px 0 4px">
+  <h1>Leyre Morales</h1>
+  <p>Munich (Germany) · Zaragoza (Spain) · Remote</p>
+  <a class="card" href="cab-automation.html"><b>CAB Briefing Automation</b><span>0→1 · BMW · AI agent · 4h → 20 min per week</span></a>
+  <a class="card" href="sre-analytics.html"><b>SRE Operations Analytics</b><span>1→n · BMW · data product · 40+ self-service users</span></a>
+  <a class="card" href="corp-actions-scanner.html"><b>Corporate Actions Scanner</b><span>0→1 · Personal · live · €0 running cost</span></a>
+  <a class="card" href="solo-inversiones.html"><b>Solo Inversiones</b><span>0→1 · Personal · LLM extraction · cents per month</span></a>
+  <h2 style="font-family:var(--serif);font-weight:400;margin:26px 0 4px">Experience</h2>
+  <div class="card"><b>Product Owner &amp; Agile Specialist</b><span>BMW Group · Feb 2024 — Present</span></div>
+  <div class="card"><b>Product Owner, E-Commerce</b><span>Slash.Digital · Sep 2022 — Nov 2023</span></div>
+  <p><a href="mailto:leyremorales@gmail.com">leyremorales@gmail.com</a> · <a href="https://www.linkedin.com/in/leyremoralesproduct/">LinkedIn</a></p>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="folder" viewBox="0 0 58 48"><path d="M3 9a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#7a5490"/><path d="M3 16h52v24a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#9573ad"/></symbol>
+  <symbol id="folder-alt" viewBox="0 0 58 48"><path d="M3 9a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#b49dc6"/><path d="M3 16h52v24a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#cdbcdb"/></symbol>
+  <symbol id="doc" viewBox="0 0 58 48"><path d="M17 2h18l9 9v35H17z" fill="#fff" stroke="#bcb7aa"/><path d="M22 18h16M22 24h16M22 30h12" stroke="#a09b8e" stroke-width="2"/></symbol>
+  <symbol id="letter" viewBox="0 0 58 48"><rect x="8" y="10" width="42" height="30" rx="3" fill="#fff" stroke="#bcb7aa"/><path d="M9 12l20 15 20-15" fill="none" stroke="#a09b8e" stroke-width="1.6"/><circle cx="29" cy="30" r="5" fill="#7a5490"/></symbol>
+  <symbol id="term" viewBox="0 0 58 48"><rect x="7" y="6" width="44" height="36" rx="5" fill="#1b1720"/><path d="M15 18l6 5-6 5M25 29h10" stroke="#cfa8ea" stroke-width="2.4" fill="none"/></symbol>
+  <symbol id="trash" viewBox="0 0 58 48"><path d="M18 12h22l-2 32H20z" fill="#d9d6cd" stroke="#a09b8e"/><path d="M15 12h28M25 8h8" stroke="#a09b8e" stroke-width="2"/><path d="M24 18v20M29 18v20M34 18v20" stroke="#a09b8e"/></symbol>
+</svg>
+
+<script>
+  let z = 100, offset = 0;
+  // add title bars once
+  document.querySelectorAll('.win').forEach(w => {
+    const bar = document.createElement('div');
+    bar.className = 'titlebar';
+    bar.innerHTML = '<div class="lights"><button class="c" aria-label="Close"></button><button class="m" aria-label="Minimise"></button><button class="z" aria-label="Expand"></button></div><div class="t"></div>';
+    bar.querySelector('.t').textContent = w.dataset.title;
+    w.prepend(bar);
+    bar.querySelector('.c').onclick = bar.querySelector('.m').onclick = () => w.hidden = true;
+    bar.querySelector('.z').onclick = () => w.style.width = w.style.width === '86vw' ? '' : '86vw';
+    w.addEventListener('pointerdown', () => w.style.zIndex = ++z);
+    drag(w, bar);
+  });
+
+  function open(id){
+    const w = document.getElementById('w-' + id);
+    if (!w) return;
+    if (w.hidden){
+      w.hidden = false;
+      const vw = innerWidth, vh = innerHeight, ww = w.offsetWidth, wh = w.offsetHeight;
+      w.style.left = Math.max(12, (vw - ww) / 2 - 140 + offset) + 'px';
+      w.style.top  = Math.max(44, (vh - wh) / 2 - 30 + offset) + 'px';
+      offset = (offset + 28) % 140;
+    }
+    w.style.zIndex = ++z;
+  }
+  document.querySelectorAll('[data-open]').forEach(el =>
+    el.addEventListener('click', e => { e.preventDefault(); open(el.dataset.open); }));
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      const top = [...document.querySelectorAll('.win:not([hidden])')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
+      if (top) top.hidden = true;
+    }
+  });
+
+  function drag(win, handle){
+    let sx, sy, ox, oy;
+    handle.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      sx = e.clientX; sy = e.clientY; ox = win.offsetLeft; oy = win.offsetTop;
+      handle.setPointerCapture(e.pointerId);
+      handle.onpointermove = m => {
+        win.style.left = Math.min(innerWidth - 80, Math.max(-win.offsetWidth + 80, ox + m.clientX - sx)) + 'px';
+        win.style.top  = Math.min(innerHeight - 40, Math.max(30, oy + m.clientY - sy)) + 'px';
+      };
+      handle.onpointerup = () => handle.onpointermove = null;
+    });
+  }
+
+  // menu bar clock in Munich time
+  const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit'});
+  const tick = () => document.getElementById('clock').textContent = 'Munich (Germany) · ' + fmt.format(new Date());
+  tick(); setInterval(tick, 30000);
+  setInterval(() => { const c = document.getElementById('cursor'); c.style.visibility = c.style.visibility ? '' : 'hidden'; }, 550);
+</script>
 </body>
 </html>
